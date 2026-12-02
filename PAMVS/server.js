@@ -43,9 +43,11 @@ async function startServer() {
 
         console.log("Koneksi Supabase berhasil!");
 
-        app.listen(PORT, () => {
+        app.listen(PORT, "0.0.0.0", () => {
             console.log(`Server BoardGameKu berjalan di port ${PORT}`);
+            console.log("Server menerima koneksi melalui IPv4.");
         });
+
     } catch (error) {
         console.error("Koneksi database gagal:", error.message);
         process.exit(1);
